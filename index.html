@@ -273,7 +273,7 @@ $('lb').onclick=()=>$('lb').style.display='none';
 
 renderChoices();
 function loadData(){
-fetch('data.json').then(r=>r.json()).then(d=>{DATA=d.q;IMG=d.img;renderChoices();if(pick)$('start').disabled=false}).catch(()=>{$('choices').insertAdjacentHTML('beforebegin','<p class="load">Không tải được dữ liệu câu hỏi. Hãy tải lại trang.</p>')});
+fetch('data.json', {cache: 'no-store'}).then(r=>r.json()).then(d=>{DATA=d.q;IMG=d.img;renderChoices();if(pick)$('start').disabled=false}).catch(()=>{$('choices').insertAdjacentHTML('beforebegin','<p class="load">Không tải được dữ liệu câu hỏi. Hãy tải lại trang.</p>')});
 }
 function unlock(){const g=$('gate');if(g)g.remove();const a=$('app');a.removeAttribute('inert');a.removeAttribute('aria-hidden');loadData()}
 if(MAT_KHAU.trim()==='')unlock();else{$('gate').hidden=false;$('gateI').focus()}
