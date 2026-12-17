@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn tập Sinh học 12</title>
-<meta name="claude:search" content="Trang ôn luyện 196 câu hỏi đề cương cuối học kì I môn Sinh học 12, gồm trắc nghiệm một đáp án và câu Đúng/Sai bốn ý. Người học chọn ôn theo từng bài hoặc theo dạng câu, bật đảo câu hỏi và đảo đáp án, làm bài như Quizizz với ô đáp án màu, thanh tiến trình bên dưới và vòng làm lại các câu sai.">
+<meta name="claude:search" content="Trang ôn luyện 192 câu hỏi đề cương cuối học kì I môn Sinh học 12, gồm trắc nghiệm một đáp án và câu Đúng/Sai bốn ý. Người học chọn ôn theo từng bài hoặc theo dạng câu, bật đảo câu hỏi và đảo đáp án, làm bài như Quizizz với ô đáp án màu, thanh tiến trình bên dưới và vòng làm lại các câu sai.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +47,7 @@ sup,sub{line-height:0}
 .ghost{background:#ffffff1f;border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px}
 .wrap{max-width:980px;margin:0 auto;padding:22px max(4vw,16px) 140px}
 </style>
-<header class="top"><h1>Sinh học 12 · Ôn tập cuối HK I</h1><span class="sp"></span><span class="pill" id="hdrInfo">196 câu · Bài 9–13</span><button class="ghost" id="homeBtn" hidden>Trang chủ</button></header>
+<header class="top"><h1>Sinh học 12 · Ôn tập cuối HK I</h1><span class="sp"></span><span class="pill" id="hdrInfo">192 câu · Bài 9–13</span><button class="ghost" id="homeBtn" hidden>Trang chủ</button></header>
 
 <style>
 .hero{background:var(--stage);color:#eaf6f4;padding:26px max(4vw,16px) 70px}
@@ -78,7 +78,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 </style>
 <section id="home">
   <div class="hero"><div class="in">
-    <div><h2>Ôn 196 câu đề cương, sai câu nào làm lại câu đó.</h2><p>Chọn ôn theo từng bài hoặc tách riêng trắc nghiệm và Đúng/Sai. Hết lượt sẽ có vòng làm lại: câu nào còn sai sẽ quay lại cuối hàng cho đến khi bạn làm đúng.</p></div>
+    <div><h2>Ôn 192 câu đề cương, sai câu nào làm lại câu đó.</h2><p>Chọn ôn theo từng bài hoặc tách riêng trắc nghiệm và Đúng/Sai. Hết lượt sẽ có vòng làm lại: câu nào còn sai sẽ quay lại cuối hàng cho đến khi bạn làm đúng.</p></div>
     <svg class="karyo" viewBox="0 0 360 170" aria-hidden="true" id="karyo"></svg>
   </div></div>
   <div class="setup"><div class="panel">
@@ -90,7 +90,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
       <label class="sw" style="font-weight:600">Số câu <select id="limit"><option value="0">Tất cả</option><option>10</option><option>20</option><option>40</option></select></label>
       <button class="go" id="start" disabled>Bắt đầu</button>
     </div>
-    <p class="note">Đáp án lấy theo đề cương 200 câu, đã cập nhật theo bảng giải đáp của giáo viên (bỏ câu 51, 60, 172, 200). Câu Đúng/Sai chỉ tính đúng khi cả 4 ý đều đúng.</p>
+    <p class="note">Đáp án lấy theo đề cương 200 câu, đã cập nhật theo hướng dẫn của giáo viên: bỏ các câu 6, 17, 51, 58, 60, 133, 157, 200; câu 172 đáp án D; câu 198 là Sai, Sai, Đúng, Đúng. Câu Đúng/Sai chỉ tính đúng khi cả 4 ý đều đúng.</p>
   </div></div>
 </section>
 
@@ -207,7 +207,7 @@ function show(id){['home','quiz','sum'].forEach(x=>$(x).style.display=x===id?'bl
 
 $('start').onclick=()=>{if(!pick||!DATA)return;let list=DATA.filter(pick.f);if($('shQ').checked)list=shuffle(list);const lim=+$('limit').value;if(lim)list=list.slice(0,lim);
   S={label:pick.t,mode:'main',items:list.map(mkItem),idx:0,round:1,pool:list,firstWrong:null};show('quiz');render()};
-$('homeBtn').onclick=()=>{S=null;show('home');$('hdrInfo').textContent=(DATA?DATA.length:196)+' câu · Bài 9–13'};
+$('homeBtn').onclick=()=>{S=null;show('home');$('hdrInfo').textContent=(DATA?DATA.length:192)+' câu · Bài 9–13'};
 
 function front(){const i=S.items.findIndex(x=>!x.done);return i<0?S.items.length:i}
 function render(){
